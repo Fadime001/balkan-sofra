@@ -61,7 +61,68 @@
             text-align: center;
             padding: 20px;
         }
-    </style>
+   
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-top: 25px;
+}
+
+.menu-card {
+    background: #FFFAF2;
+    border: 1px solid #D8C4A5;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.menu-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.menu-card-content {
+    padding: 18px;
+}
+
+.menu-card h3 {
+    color: #722F37;
+    margin: 10px 0;
+}
+
+.menu-category {
+    color: #8B7355;
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+.menu-price {
+    color: #722F37;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.prep-time {
+    color: #75634F;
+    font-size: 14px;
+}
+
+.menu-card details {
+    margin-top: 15px;
+}
+
+.menu-card summary {
+    background: #722F37;
+    color: #F5E8D3;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+}
+  </style>
 </head>
 <body>
 
@@ -94,7 +155,7 @@
 
     <section id="menu">
         <h2>Our Menu</h2>
-        <p>Traditional Balkan dishes will appear here.</p>
+        <div id="menu-list" class="menu-grid"></div>
     </section>
 
     <section id="orders">
@@ -120,6 +181,54 @@
     <footer>
         <p>Balkan Sofra | Kitchen Management System</p>
     </footer>
+
+<script src="menu.js"></script>
+
+<script>
+    function displayMenu() {
+        const menuList = document.getElementById("menu-list");
+
+        menuList.innerHTML = menuItems.map(item => `
+            <article class="menu-card">
+                <img src="${item.photoPath}" alt="${item.name}">
+
+                <div class="menu-card-content">
+                    <span class="menu-category">
+                        ${item.category}
+                    </span>
+
+                    <h3>${item.name}</h3>
+
+                    <p>${item.description}</p>
+
+                    <p class="menu-price">
+                        ${item.price} TL
+                    </p>
+
+                    <p class="prep-time">
+                        Preparation: ${item.prepTime} min
+                    </p>
+
+                    <details>
+                        <summary>View Recipe</summary>
+                        <p>Ingredients for one portion:</p>
+                        <ul>
+                            ${item.recipe.map(ingredient => `
+                                <li>
+                                    ${ingredient.ingredient}:
+                                    ${ingredient.quantity}
+                                    ${ingredient.unit}
+                                </li>
+                            `).join("")}
+                        </ul>
+                    </details>
+                </div>
+            </article>
+        `).join("");
+    }
+
+    displayMenu();
+</script>
 
 </body>
 </html>

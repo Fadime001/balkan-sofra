@@ -108,3 +108,20 @@ function updateOrderStatus(orderId, status) {
 function getOrders() {
     return orders;
 }
+// Populate menu selection
+function populateOrderMenu() {
+    const select = document.querySelector("#orders select");
+
+    if (!select) return;
+
+    select.innerHTML = menuItems.map(item => `
+        <option value="${item.id}">
+            ${item.name} - ${item.price} TL
+        </option>
+    `).join("");
+}
+
+document.addEventListener(
+    "DOMContentLoaded",
+    populateOrderMenu
+);

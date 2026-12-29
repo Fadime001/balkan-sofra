@@ -235,6 +235,19 @@ function renderKitchenOrders() {
             </ul>
 
             <p><strong>Total: ${order.total} TL</strong></p>
+            
+<button onclick="updateOrderStatus('${order.id}', 'Preparing'); renderKitchenOrders();">
+    Preparing
+</button>
+
+<button onclick="updateOrderStatus('${order.id}', 'Ready'); renderKitchenOrders();">
+    Ready
+</button>
+
+<button onclick="updateOrderStatus('${order.id}', 'Served'); renderKitchenOrders();">
+    Served
+</button>
+
         </div>
     `).join("");
 }

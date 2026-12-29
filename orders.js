@@ -187,3 +187,25 @@ document.addEventListener("DOMContentLoaded", function () {
 
     renderCart();
 });
+// Send order to kitchen
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.getElementById("submit-order")
+        .addEventListener("click", function () {
+
+            const tableNumber = document.querySelector(
+                "#orders input[type='number']"
+            ).value;
+
+            const order = createOrder(tableNumber);
+
+            if (!order) return;
+
+            renderCart();
+
+            document.getElementById("order-message")
+                .textContent = "Order sent to kitchen successfully!";
+
+        });
+
+});

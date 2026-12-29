@@ -247,7 +247,7 @@ function renderKitchenOrders() {
     Ready
 </button>
 
-<button onclick="updateOrderStatus('${order.id}', 'Served'); renderKitchenOrders();">
+<button onclick="updateOrderStatus('${order.id}', 'Served'); renderKitchenOrders(); renderReports();">
     Served
 </button>
 
@@ -261,3 +261,41 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("submit-order")
         .addEventListener("click", renderKitchenOrders);
 });
+// Display completed orders and revenue
+function renderReports() {
+    const completedOrders = getOrders().filter(
+        order => order.status === "Served"
+    );
+
+    const totalRevenue = completedOrders.reduce(
+        (sum, order) => sum + Number(order.total), 0
+    );
+
+    document.getElementById("completed-count")
+        .textContent = completedOrders.length;
+
+    document.getElementById("total-revenue")
+        .textContent = totalRevenue + " TL";
+
+    const container = document.getElementById("completed-orders");
+
+    if (completedOrders.length === 0) {
+        container.innerHTML = "<p>No completed orders yet.</p>";
+        return;
+    }
+
+    container.innerHTML = completedOrders.map(order => `
+        <div style="background:#F5E8D3; padding:20px; margin-bottom:15px; border-radius:10px;">
+            <h3>Table ${order.table}</h3>
+            <p>Status: <strong>Served</strong></p>
+            <ul>
+                ${order.items.map(item => `
+                    <li>${item.name} × ${item.quantity}</li>
+                `).join("")}
+            </ul>
+            <p><strong>Total: ${order.total} TL</strong></p>
+        </div>
+    `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", renderReports);

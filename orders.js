@@ -125,3 +125,65 @@ document.addEventListener(
     "DOMContentLoaded",
     populateOrderMenu
 );
+// Display current order
+function renderCart() {
+    const cartList = document.getElementById("cart-list");
+    const orderTotal = document.getElementById("order-total");
+
+    if (cart.length === 0) {
+        cartList.innerHTML = "<p>No items added yet.</p>";
+        orderTotal.textContent = "0 TL";
+        return;
+    }
+
+    cartList.innerHTML = cart.map((item, index) => `
+        <div class="cart-item">
+            <span>
+                ${item.name} × ${item.quantity}
+            </span>
+            <strong>
+                ${item.price * item.quantity} TL
+            </strong>
+            <button type="button"
+                onclick="removeCartItemUI(${index})">
+                Remove
+            </button>
+        </div>
+    `).join("");
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity,
+        0
+    );
+
+    orderTotal.textContent = total + " TL";
+}
+
+function removeCartItemUI(index) {
+    cart.splice(index, 1);
+    renderCart();
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("add-order-item")
+        .addEventListener("click", function () {
+
+            const select = document.querySelector("#orders select");
+            const quantity = Number(
+                document.getElementById("order-quantity").value
+            );
+
+            const item = menuItems.find(
+                item => item.id === select.value
+            );
+
+            if (!item || !Number.isInteger(quantity) || quantity < 1) {
+                return;
+            }
+
+            addToCart(item, quantity);
+            renderCart();
+        });
+
+    renderCart();
+});

@@ -209,3 +209,39 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
 });
+// Display kitchen orders
+function renderKitchenOrders() {
+    const container = document.getElementById("kitchen-orders");
+
+    if (!container) return;
+
+    const kitchenOrders = getOrders();
+
+    if (kitchenOrders.length === 0) {
+        container.innerHTML = "<p>No orders yet.</p>";
+        return;
+    }
+
+    container.innerHTML = kitchenOrders.map(order => `
+        <div style="background:#F5E8D3; padding:20px; margin-bottom:15px; border-radius:10px;">
+            <h3>Table ${order.table}</h3>
+
+            <p>Status: <strong>${order.status}</strong></p>
+
+            <ul>
+                ${order.items.map(item => `
+                    <li>${item.name} × ${item.quantity}</li>
+                `).join("")}
+            </ul>
+
+            <p><strong>Total: ${order.total} TL</strong></p>
+        </div>
+    `).join("");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    renderKitchenOrders();
+
+    document.getElementById("submit-order")
+        .addEventListener("click", renderKitchenOrders);
+});

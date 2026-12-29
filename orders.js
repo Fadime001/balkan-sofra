@@ -215,7 +215,10 @@ function renderKitchenOrders() {
 
     if (!container) return;
 
-    const kitchenOrders = getOrders();
+    const kitchenOrders = getOrders().filter(
+    order => order.status !== "Served" &&
+             order.status !== "Cancelled"
+);
 
     if (kitchenOrders.length === 0) {
         container.innerHTML = "<p>No orders yet.</p>";
